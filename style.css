@@ -960,3 +960,8 @@ html .k-name:focus,html .k-name:focus-visible,html .k-levels-titel:focus-visible
 .s-kurse.zeige-wahl .k-wahl-fleck{width:min(1900px,165vw)!important;transform:translate(-61%,-47%)!important;top:50%!important}
 @media (max-width:600px){.s-kurse.zeige-wahl .k-wahl-fleck{width:300vw!important;transform:translate(-61%,-47%)!important;top:46%!important}}
 @media (max-width:600px){.s-kurse.zeige-wahl .k-wahl-fleck{width:250vw!important;top:44%!important}}
+/* Übersicht: Bloom Levels ganz unten, über «It takes courage to bloom» */
+.s-kurse.zeige-wahl .k-wahl a[data-tab=level]{position:fixed;left:50%;transform:translateX(-50%);bottom:118px;margin:0!important;z-index:5;white-space:nowrap}
+@media (max-width:1100px){.s-kurse.zeige-wahl .k-wahl a[data-tab=level]{bottom:calc(96px + env(safe-area-inset-bottom))}}
+@media (max-height:640px){.s-kurse.zeige-wahl .k-wahl a[data-tab=level]{position:static;transform:none;margin-top:2.4em!important}}
+@media (max-width:1100px){.s-kurse.zeige-wahl .k-wahl a[data-tab=level]{bottom:calc(128px + env(safe-area-inset-bottom))!important}}
