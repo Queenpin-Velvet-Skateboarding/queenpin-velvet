@@ -941,3 +941,18 @@ html .session .s-fragen p.s-mitfahren::first-line{font-family:var(--g,'futura-pt
 @media (max-width:600px){.s-sonne .s-fleck{width:118vw}}
 .s-sonne .s-fleck{transform:translate(-53%,-44%)!important}
 @media (max-width:600px){.s-sonne .s-fleck{width:100vw!important}}
+/* Design + Skate: neues Hintergrundvideo, ungespiegelt, ganzes Fenster */
+.k-malerei-band{transform:none!important;top:0!important;height:100vh!important;height:100dvh!important;object-position:50% 50%!important}
+@media (max-width:1100px){.k-malerei-band{object-position:50% 50%!important;height:calc(100lvh + 40px)!important;top:-20px!important}}
+/* Kurse-Übersicht: grosser Farbfleck hinter der Auswahl */
+.k-wahl-fleck{display:none}
+.s-kurse.zeige-wahl{position:relative}
+.s-kurse.zeige-wahl .k-wahl-fleck{display:block;position:fixed;left:50%;top:52%;width:min(1500px,135vw);height:auto;transform:translate(-50%,-50%);mix-blend-mode:multiply;z-index:0;pointer-events:none}
+.s-kurse.zeige-wahl .k-wahl{position:relative;z-index:1}
+@media (max-width:600px){.s-kurse.zeige-wahl .k-wahl-fleck{width:220vw;top:50%}}
+/* Übersicht: Titel gleich gross wie «Queenpin Open Session» / Kurstitel */
+html .s-kurse .k-wahl .k-wahl-titel{font-size:clamp(15px,1.3vw,19px)!important;letter-spacing:.22em!important}
+/* «Welches Level passt?» mit Abstand zu den Kursen */
+.s-kurse .k-wahl a[data-tab=level]{margin-top:2.4em}
+/* kein Rahmen um den Titel nach dem Wechsel */
+html .k-name:focus,html .k-name:focus-visible,html .k-levels-titel:focus-visible{outline:none!important}
