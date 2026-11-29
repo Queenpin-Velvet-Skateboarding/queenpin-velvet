@@ -965,3 +965,17 @@ html .k-name:focus,html .k-name:focus-visible,html .k-levels-titel:focus-visible
 @media (max-width:1100px){.s-kurse.zeige-wahl .k-wahl a[data-tab=level]{bottom:calc(96px + env(safe-area-inset-bottom))}}
 @media (max-height:640px){.s-kurse.zeige-wahl .k-wahl a[data-tab=level]{position:static;transform:none;margin-top:2.4em!important}}
 @media (max-width:1100px){.s-kurse.zeige-wahl .k-wahl a[data-tab=level]{bottom:calc(128px + env(safe-area-inset-bottom))!important}}
+/* Übersicht: die drei Kurse nebeneinander */
+@media (min-width:901px){
+  .s-kurse.zeige-wahl .k-wahl{flex-direction:row!important;flex-wrap:wrap;justify-content:center;align-items:flex-start;column-gap:clamp(40px,6vw,110px)!important;row-gap:2em}
+  .s-kurse.zeige-wahl .k-wahl a:not([data-tab=level]){flex:0 1 auto;max-width:30vw}
+  .s-kurse.zeige-wahl{justify-content:center!important}
+  html .session.s-kurse.zeige-wahl{padding-top:0!important;min-height:100vh}
+}
+/* Erste Schrift (Standard): auch neue Elemente in der Mono-Schrift */
+html:not(.f-geo){--g:'Fragment Mono','IBM Plex Mono',monospace;--t:'Fragment Mono','IBM Plex Mono',monospace}
+html:not(.f-geo) .k-tabs a,html:not(.f-geo) .k-zu-levels,html:not(.f-geo) .k-wahl-ober,html:not(.f-geo) .k-wahl-info{letter-spacing:.12em!important}
+html:not(.f-geo) .s-kurse .k-wahl .k-wahl-titel{letter-spacing:.12em!important}
+/* Übersicht nebeneinander: unter dem Menü, im Fleck */
+@media (min-width:901px){html .session.s-kurse.zeige-wahl{padding-top:calc(165px + 8vh)!important;justify-content:flex-start!important}}
+@media (min-width:1101px){html .session.s-kurse.zeige-wahl{padding-top:calc(100px + 22vh)!important}}
