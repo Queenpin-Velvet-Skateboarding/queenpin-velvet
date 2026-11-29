@@ -187,7 +187,7 @@
     namen.forEach(function(x){art.classList.toggle('zeige-'+x,x===n);});
     document.body.classList.toggle('k-uebersicht',n==='wahl');
     links.forEach(function(a){var an=a.closest('.k-tabs')&&name(a)===n;a.classList.toggle('aktiv',!!an);if(an)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-    if(neu){window.scrollTo(0,0);art.querySelectorAll('video').forEach(function(v){if(v.offsetParent){try{v.currentTime=0;v.play().catch(function(){});}catch(e){}}});}
+    if(neu){window.scrollTo(0,0);art.querySelectorAll('video').forEach(function(v){if(v.getClientRects().length){try{v.currentTime=0;v.play().catch(function(){});}catch(e){}}});}
     window.dispatchEvent(new Event('resize'));
   }
   links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.pushState(null,'',a.getAttribute('href'));zeigen(name(a),true);a.blur();});});
