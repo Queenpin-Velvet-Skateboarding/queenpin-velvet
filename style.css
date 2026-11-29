@@ -929,3 +929,15 @@ html .session .s-fragen p.s-mitfahren::before{display:none}
 /* Mitfahren: jede Angabe auf eigener Zeile, erste Zeile als kleiner Titel */
 html .session .s-fragen p.s-mitfahren{max-width:none!important;line-height:1.6!important}
 html .session .s-fragen p.s-mitfahren::first-line{font-family:var(--g,'futura-pt','Jost',sans-serif);text-transform:uppercase;letter-spacing:.26em;font-size:10.5px;font-weight:400}
+/* Kurse: mehr Platz zwischen Menü und Kurs */
+@media (min-width:1101px){
+  html .session.s-kurse:not(.zeige-wahl){padding-top:150px!important}
+  html .session.s-kurse.zeige-wahl{padding-top:165px!important}
+}
+@media (max-width:1100px){html .session.s-kurse{padding-top:calc(140px + env(safe-area-inset-top))!important}html body.k-uebersicht .session.s-kurse{padding-top:calc(125px + env(safe-area-inset-top))!important}}
+/* Sessions: Farbfleck (wie die erste Startseite) */
+.s-sonne .s-fleck{position:absolute;left:50%;top:0;width:min(640px,92vw);height:auto;transform:translate(-46%,-44%);mix-blend-mode:multiply;z-index:1;pointer-events:none}
+.s-sonne .s-info{z-index:2}
+@media (max-width:600px){.s-sonne .s-fleck{width:118vw}}
+.s-sonne .s-fleck{transform:translate(-53%,-44%)!important}
+@media (max-width:600px){.s-sonne .s-fleck{width:100vw!important}}
