@@ -10,19 +10,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Courier+Prime:wght@400;700&amp;family=Fragment+Mono&amp;family=IBM+Plex+Mono:wght@100;200;700&amp;display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/queenpin-logo-schwarz.svg">
 <link rel="stylesheet" href="https://use.typekit.net/qkn7udf.css">
-<link rel="stylesheet" href="style.css?v=2300">
-<script src="schrift.js?v=2300"></script>
+<link rel="stylesheet" href="style.css?v=2318">
+<script src="schrift.js?v=2310"></script>
 </head>
 <body>
 <main class="home">
 <article class="session s-session">
-<div class="s-mark s-sonne"><video class="s-bg" src="assets/landen-aquarell-rg.mp4" muted playsinline autoplay preload="auto" aria-hidden="true"></video><span class="s-dot" aria-hidden="true"></span>
+<div class="s-mark s-sonne"><video class="s-bg" src="assets/tropfen-fleck.mp4" muted playsinline autoplay preload="auto" aria-hidden="true"></video><span class="s-dot" aria-hidden="true"></span>
 <div class="s-info" id="next">
 <p class="s-naechste">Nächste Session am</p>
 <p data-f="datum">Dienstag 17.11.2026</p>
 <p data-f="zeit">18.30 – 20.00</p>
 <p data-f="ort">Freestyle Halle Zürich</p>
-<p class="s-special" data-f="special" hidden></p>
+<p class="s-adresse" data-f="adresse" hidden></p>
 </div>
 <div class="s-fragen">
 <p class="t-cap">Fragen oder Infos</p>
@@ -30,6 +30,7 @@
 <a class="s-btn" href="https://chat.whatsapp.com/H5YMY4JPafy4ZB4XPKv6u3" target="_blank" rel="noopener">WhatsApp</a>
 <a class="s-btn" href="https://www.instagram.com/queenpin_skateboarding/" target="_blank" rel="noopener">Instagram</a>
 </p>
+<p class="s-special s-mitfahren" data-f="special" hidden></p>
 </div></div>
 <div class="s-next k-einzel">
 <h1 class="keep k-name">Queenpin Open Session</h1>
@@ -63,7 +64,12 @@ var STANDARD={ort:'Freestyle Halle Zürich',zeit:'18.30–20.00',strasse:'Bändl
       var k=el.getAttribute('data-f'),v=o[k]||'';
       if(k==='datum'&&v)v='Dienstag '+v;
       if(k==='zeit'&&v)v=v.replace(/\s*[–-]\s*/,' – ');
-      el.textContent=v; if(k==='special')el.hidden=!v;
+      if(k==='adresse')v=(o.ort&&o.ort!==STANDARD.ort&&o.strasse)?o.strasse+'\n'+(o.plz||''):'';
+      if(k==='special'&&v)v=v.split(/\s*·\s*/).join('\n');
+      el.textContent=v; if(k==='special'||k==='adresse')el.hidden=!v;
+      var offen=/noch offen/i.test(o.ort||'');
+      if(k==='datum'||k==='zeit'||k==='adresse')el.hidden=offen||(k==='adresse'&&!v);
+      if(k==='ort'){if(offen)el.textContent='Noch offen';var n=document.querySelector('.s-naechste');if(n)n.textContent=offen?'Nächste Session':'Nächste Session am';}
     });
   }
   var day=nextTuesday(),info=Object.assign({datum:fmt(day)},STANDARD);
@@ -113,5 +119,27 @@ var STANDARD={ort:'Freestyle Halle Zürich',zeit:'18.30–20.00',strasse:'Bändl
   }else start();
 })();
 </script>
+<script>
+/* Platz für das Motto unten: misst «events» und «gönnerin werden» */
+(function(){function m(){var a=document.querySelector('nav .corner.bl'),b=document.querySelector('nav .corner.br');if(!a||!b)return;var w=Math.max(a.getBoundingClientRect().right,innerWidth-b.getBoundingClientRect().left);document.documentElement.style.setProperty('--eck-b',Math.ceil(w)+'px');}
+m();addEventListener('resize',m);addEventListener('load',m);if(document.fonts)document.fonts.ready.then(m);})();
+</script>
+<script>
+/* Seite höher als Fenster oder Text unter dem Menü? Dann Menü fix auf Papierstreifen und Seite scrollt */
+(function(){var h=document.documentElement;
+function c(){if(innerWidth<1101){h.classList.remove('scrollt');return;}h.classList.remove('scrollt');
+var m=document.querySelector('nav .k-motto'),grenze=(m?m.getBoundingClientRect().top:innerHeight-90)-10,unten=0;
+document.querySelectorAll('main p, main a, main h1, main h2, main h3, main select, main .k-zeichnung').forEach(function(e){if(!e.getClientRects().length||e.closest('nav'))return;var r=e.getBoundingClientRect();if(r.height&&r.bottom>unten)unten=r.bottom;});
+h.classList.toggle('scrollt',document.scrollingElement.scrollHeight>innerHeight+2||unten>grenze);}
+c();addEventListener('resize',c);addEventListener('load',c);addEventListener('hashchange',function(){setTimeout(c,50)});addEventListener('popstate',function(){setTimeout(c,50)});
+document.addEventListener('click',function(){setTimeout(c,80)});document.addEventListener('change',function(){setTimeout(c,80)});if(document.fonts)document.fonts.ready.then(c);setTimeout(c,1600);})();
+</script>
+<script>
+/* «Fragen oder Infos» bleibt immer über dem unteren Menü (niedrige Laptops) */
+(function(){var f=document.querySelector('.s-fragen'),m=document.querySelector('nav .k-motto');if(!f||!m)return;
+function c(){f.style.transform='';var d=f.getBoundingClientRect().bottom-(m.getBoundingClientRect().top-18);var info=document.querySelector('.s-info');var platz=info?f.getBoundingClientRect().top-info.getBoundingClientRect().bottom-14:999;if(d>0)f.style.transform='translateX(-50%) translateY(-'+Math.min(d,Math.max(platz,0))+'px)';}
+c();addEventListener('resize',c);addEventListener('load',c);if(document.fonts)document.fonts.ready.then(c);setTimeout(c,1500);})();
+</script>
+<script src="a11y.js?v=2"></script>
 </body>
 </html>

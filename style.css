@@ -826,3 +826,156 @@ body:has(.zeige-design){overflow-x:hidden}
 @media (max-width:1100px){.session.s-kurse.zeige-level .k-levels > div{grid-row:auto!important}.session.s-kurse.zeige-level .k-levels > .lv-blumen{grid-row:auto!important}}
 @media (min-width:1101px){.session.s-kurse.zeige-level .k-levels{margin:auto 0 0!important;padding-top:40px!important}.session.s-kurse.zeige-level{padding-bottom:70px!important}}
 @media (max-width:600px){html nav a.corner.tc.tc,html nav a.corner.tc.tc[aria-current]{font-size:8.5px!important;letter-spacing:.08em!important}}
+/* Dropdown: glatte rosa Fläche ohne Sprenkel */
+.dd,.k-cols .dd,.k-cols .dd-wrap .dd{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M.5.5 4 4 7.5.5' fill='none' stroke='%23141414' stroke-width='.8'/%3E%3C/svg%3E"),linear-gradient(#F2C9CC,#F2C9CC)!important;border-radius:999px!important}
+.k-spalte .dd{background-size:auto,0% 100%!important}
+.k-spalte.gelandet .dd,.s-kurse .k-spalte .dd{background-size:auto,100% 100%!important}
+.k-cols .dd,.k-cols .dd-wrap .dd{padding-top:.8em!important;padding-bottom:.8em!important}
+nav a.k-motto{transition:color .2s}
+nav a.k-motto:hover,html.f-geo nav a.k-motto:hover{color:#E89BA0!important;opacity:1!important}
+.k-cols .dd-wrap + select.dd,.k-cols select.dd + select.dd{margin-top:.6em!important}
+.k-malerei-band{mix-blend-mode:normal!important}
+/* ===== Kurse: Übersicht zum Auswählen ===== */
+.k-wahl{display:none}
+.s-kurse.zeige-wahl .k-cols3,.s-kurse.zeige-wahl .k-levels,.s-kurse.zeige-wahl .k-zu-levels-zeile,body.k-uebersicht .k-tabs{display:none!important}
+.s-kurse.zeige-wahl .k-wahl{display:flex;flex-direction:column;align-items:center;gap:3.2em;margin:auto 0;padding:1em 0;text-align:center}
+.k-wahl a{display:flex;flex-direction:column;align-items:center;gap:.7em;text-decoration:none;color:#141414;cursor:url(assets/cursor-pink.png) 7 18,pointer}
+.k-wahl a:hover{opacity:1}
+.k-wahl-ober,.k-wahl-info{font-family:var(--g,'futura-pt','Jost',sans-serif);text-transform:uppercase;font-size:10.5px;letter-spacing:.26em;font-weight:400}
+.k-wahl-info{font-weight:300;opacity:.6}
+.k-wahl-titel{font-family:var(--g,'futura-pt','Jost',sans-serif);text-transform:uppercase;font-size:clamp(20px,2vw,26px);letter-spacing:.24em;font-weight:400;transition:color .2s}
+.k-wahl a:hover .k-wahl-titel,.k-wahl a:focus-visible .k-wahl-titel{color:#E89BA0}
+@media (min-width:1101px){.session.s-kurse.zeige-wahl{justify-content:center}}
+@media (max-width:600px){.s-kurse.zeige-wahl .k-wahl{gap:2.6em;padding-top:1.5em}.k-wahl-titel{font-size:19px;letter-spacing:.18em}.k-wahl-ober,.k-wahl-info{font-size:9.5px;letter-spacing:.18em}
+  body.k-uebersicht .session.s-kurse{padding-top:calc(90px + env(safe-area-inset-top))!important}}
+.s-kurse .k-wahl .k-wahl-ober,.s-kurse .k-wahl .k-wahl-info{font-family:var(--g,'futura-pt','Jost',sans-serif)!important;font-size:10.5px!important;letter-spacing:.26em!important;text-transform:uppercase!important;font-style:normal!important;line-height:1.4!important}
+.s-kurse .k-wahl .k-wahl-titel{font-family:var(--g,'futura-pt','Jost',sans-serif)!important;font-size:clamp(19px,1.7vw,23px)!important;letter-spacing:.24em!important;text-transform:uppercase!important;font-weight:400!important;line-height:1.3!important}
+@media (max-width:600px){.s-kurse .k-wahl .k-wahl-titel{font-size:17px!important;letter-spacing:.16em!important}.s-kurse .k-wahl .k-wahl-ober,.s-kurse .k-wahl .k-wahl-info{font-size:9px!important;letter-spacing:.16em!important}}
+/* Menü unten: Motto darf nie in «events» / «gönnerin werden» laufen – lieber umbrechen */
+@media (min-width:601px){
+  nav a.k-motto.k-motto{max-width:calc(100vw - 2 * (var(--eck-b,190px) + 24px));white-space:normal!important;text-align:center;line-height:1.5!important}
+}
+@media (min-width:601px) and (max-width:900px){nav a.k-motto.k-motto,html.f-geo nav a.k-motto.k-motto{letter-spacing:.14em!important}}
+
+
+/* ===== QA-Korrekturen 23.11. ===== */
+/* 1/3/4: Desktop, wenn die Seite scrollt (niedrige Laptops): Menü fix auf Papierstreifen, Unterauswahl fix */
+@media (min-width:1101px){
+  .session{padding-bottom:max(120px,var(--pb,0px))!important}
+  html.scrollt body::before,html.scrollt body::after{content:'';position:fixed;left:0;right:0;background:#FBF1EC;z-index:20;pointer-events:none;display:block}
+  html.scrollt body::before{top:0;height:92px}
+  html.scrollt body::after{bottom:0;height:104px}
+  html.scrollt nav .corner,html.scrollt nav .k-motto,html.scrollt nav .lang{position:fixed!important;z-index:21}
+  html.scrollt .k-tabs{position:fixed!important;z-index:21!important}
+  html.scrollt .session{padding-top:max(104px,var(--pt,0px))!important}
+}
+/* 2: «Welches Level passt?» liegt über der Malerei */
+.k-zu-levels-zeile,.s-kurse .k-cols3{position:relative;z-index:1}
+/* 5: Motto auf allen Breiten zwischen den Ecken halten */
+nav a.k-motto.k-motto{max-width:calc(100vw - 2 * (var(--eck-b,190px) + 10px));white-space:normal!important;text-align:center}
+@media (min-width:601px){nav a.k-motto.k-motto{max-width:calc(100vw - 2 * (var(--eck-b,190px) + 24px))}}
+/* 6/7: Design + Skate – Text verschwindet unter dem Menü weich, Menü bleibt auf der Malerei lesbar */
+body:has(.zeige-design) nav a,body:has(.zeige-design) .k-tabs a,body:has(.zeige-design) nav .lang a{text-shadow:0 0 3px #FBF1EC,0 0 6px #FBF1EC,0 0 10px #FBF1EC}
+@media (max-width:1100px){
+  html body:has(.zeige-design)::before,html body:has(.zeige-design)::after{display:block!important;background:linear-gradient(#FBF1EC 70%,rgba(251,241,236,0))!important}
+  html body:has(.zeige-design)::after{background:linear-gradient(rgba(251,241,236,0),#FBF1EC 30%)!important}
+}
+/* 8: Unterauswahl auf sehr schmalen Handys umbrechen statt über den Rand */
+@media (max-width:380px){.k-tabs{flex-wrap:wrap!important;row-gap:.5em!important;column-gap:.8em!important;padding:0 10px}.k-tabs a,html.f-geo .k-tabs a{font-size:7.5px!important;letter-spacing:.06em!important}}
+/* 9: Level- und Datum-Auswahl gleich breit */
+.k-cols .k-auswahl .dd-wrap,.k-cols .k-auswahl select.dd[name=termin]{width:min(330px,100%)!important;max-width:100%!important;box-sizing:border-box!important}
+.k-cols .k-auswahl .dd-wrap .dd{width:100%!important;box-sizing:border-box!important}
+@media (min-width:1101px){
+  html.scrollt .s-kurse ~ nav .corner,html.scrollt .s-kurse ~ nav .k-motto,html.scrollt .s-kurse ~ nav .lang,
+  html.scrollt .session ~ nav .corner,html.scrollt .session ~ nav .k-motto,html.scrollt .session ~ nav .lang{position:fixed!important}
+}
+html .k-cols .k-auswahl select.dd[name=termin]{width:330px!important;max-width:100%!important}
+/* Übersicht: näher an «Kurse» */
+.s-kurse.zeige-wahl .k-wahl{margin:0!important;padding-top:0!important}
+@media (min-width:1101px){.session.s-kurse.zeige-wahl{justify-content:flex-start!important;padding-top:130px!important}}
+@media (max-width:1100px){body.k-uebersicht .session.s-kurse{padding-top:calc(105px + env(safe-area-inset-top))!important}}
+@media (min-width:1101px){html.scrollt .session{padding-bottom:150px!important}}
+@media (max-width:1100px){html body:has(.zeige-design)::after{background:linear-gradient(rgba(251,241,236,0),#FBF1EC 12%)!important}}
+@media (min-width:1101px){html.scrollt .session{height:auto!important;max-height:none!important;overflow:visible!important}}
+/* Barrierefreiheit */
+.sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:#FBF1EC;color:#141414;padding:.6em 1em;font-size:13px;text-decoration:none;border:1px solid #E89BA0}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,select:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible{outline:2px solid #E89BA0!important;outline-offset:3px}
+.k-name:focus,.k-levels-titel:focus{outline:none}
+.k-wahl-info{opacity:.75!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html .k-tabs a,html.f-geo .k-tabs a{opacity:1!important;color:rgba(20,20,20,.64)!important}
+html .k-tabs a.aktiv,html .k-tabs a:hover{color:#B04F5B!important}
+/* Startseite mit Blumen: Schrift mit Papier-Halo lesbar */
+.home:has(.bloom-video) .hero-title,.home:has(.bloom-video) .hero-title a,.home:has(.bloom-video) nav a{text-shadow:0 0 3px #FBF1EC,0 0 6px #FBF1EC,0 0 12px #FBF1EC,0 0 20px #FBF1EC}
+.home:has(.bloom-video) .hero-title::before{content:'';position:absolute;left:50%;top:50%;width:min(560px,96vw);height:190px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(251,241,236,.92) 45%,rgba(251,241,236,0));z-index:-1;pointer-events:none}
+.home:has(.bloom-video) .hero-title{isolation:isolate}
+/* Sessions: Adresse bei anderem Ort, Hinweis (z. B. Mitfahren) */
+.s-info .s-adresse{font-size:9.5px!important;letter-spacing:.2em!important;opacity:.8;margin-top:.1em!important}
+.s-info .s-special{white-space:pre-line;font-family:var(--t,'Helvetica Neue',sans-serif)!important;text-transform:none!important;letter-spacing:.02em!important;font-size:11.5px!important;line-height:1.5!important;font-weight:300!important;max-width:30em;margin:1em auto 0!important}
+.s-info .s-special::before{display:none}
+html .session .s-info p.s-adresse{font-family:var(--g,'futura-pt','Jost',sans-serif)!important;text-transform:uppercase!important;font-size:9px!important;letter-spacing:.18em!important;line-height:1.5!important;white-space:normal!important;opacity:.85!important;font-weight:400!important;margin:.15em auto 0!important;max-width:24em}
+html .session .s-info p.s-special{font-size:10.5px!important;line-height:1.45!important;margin-top:.8em!important;max-width:26em}
+@media (max-width:600px){html .session .s-info p.s-special{font-size:10px!important;max-width:24em}}
+html .session .s-info p.s-adresse{white-space:pre-line!important}
+/* Mehr Infos im Tropfen: Block weiter unten verankern, damit er nicht in den Text darüber wächst */
+.s-info:has(.s-special:not([hidden])){transform:translate(-50%,-28%)!important}
+@media (max-width:600px){.s-info:has(.s-special:not([hidden])){transform:translate(-50%,-14%)!important}}
+/* Mitfahren unter «Fragen oder Infos» */
+html .session .s-fragen p.s-mitfahren{white-space:pre-line;font-family:var(--t,'Helvetica Neue',sans-serif)!important;text-transform:none!important;letter-spacing:.02em!important;font-size:11px!important;line-height:1.5!important;font-weight:300!important;opacity:.85;max-width:30em;margin:1.4em auto 0!important;text-align:center}
+html .session .s-fragen p.s-mitfahren::before{display:none}
+@media (max-width:600px){html .session .s-fragen p.s-mitfahren{font-size:10.5px!important;max-width:24em}}
+/* Mitfahren: jede Angabe auf eigener Zeile, erste Zeile als kleiner Titel */
+html .session .s-fragen p.s-mitfahren{max-width:none!important;line-height:1.6!important}
+html .session .s-fragen p.s-mitfahren::first-line{font-family:var(--g,'futura-pt','Jost',sans-serif);text-transform:uppercase;letter-spacing:.26em;font-size:10.5px;font-weight:400}
+/* Kurse: mehr Platz zwischen Menü und Kurs */
+@media (min-width:1101px){
+  html .session.s-kurse:not(.zeige-wahl){padding-top:150px!important}
+  html .session.s-kurse.zeige-wahl{padding-top:165px!important}
+}
+@media (max-width:1100px){html .session.s-kurse{padding-top:calc(140px + env(safe-area-inset-top))!important}html body.k-uebersicht .session.s-kurse{padding-top:calc(125px + env(safe-area-inset-top))!important}}
+/* Sessions: Farbfleck (wie die erste Startseite) */
+.s-sonne .s-fleck{position:absolute;left:50%;top:0;width:min(640px,92vw);height:auto;transform:translate(-46%,-44%);mix-blend-mode:multiply;z-index:1;pointer-events:none}
+.s-sonne .s-info{z-index:2}
+@media (max-width:600px){.s-sonne .s-fleck{width:118vw}}
+.s-sonne .s-fleck{transform:translate(-53%,-44%)!important}
+@media (max-width:600px){.s-sonne .s-fleck{width:100vw!important}}
+/* Design + Skate: neues Hintergrundvideo, ungespiegelt, ganzes Fenster */
+.k-malerei-band{transform:none!important;top:0!important;height:100vh!important;height:100dvh!important;object-position:50% 50%!important}
+@media (max-width:1100px){.k-malerei-band{object-position:50% 50%!important;height:calc(100lvh + 40px)!important;top:-20px!important}}
+/* Kurse-Übersicht: grosser Farbfleck hinter der Auswahl */
+.k-wahl-fleck{display:none}
+.s-kurse.zeige-wahl{position:relative}
+.s-kurse.zeige-wahl .k-wahl-fleck{display:block;position:fixed;left:50%;top:52%;width:min(1500px,135vw);height:auto;transform:translate(-50%,-50%);mix-blend-mode:multiply;z-index:0;pointer-events:none}
+.s-kurse.zeige-wahl .k-wahl{position:relative;z-index:1}
+@media (max-width:600px){.s-kurse.zeige-wahl .k-wahl-fleck{width:220vw;top:50%}}
+/* Übersicht: Titel gleich gross wie «Queenpin Open Session» / Kurstitel */
+html .s-kurse .k-wahl .k-wahl-titel{font-size:clamp(15px,1.3vw,19px)!important;letter-spacing:.22em!important}
+/* «Welches Level passt?» mit Abstand zu den Kursen */
+.s-kurse .k-wahl a[data-tab=level]{margin-top:2.4em}
+/* kein Rahmen um den Titel nach dem Wechsel */
+html .k-name:focus,html .k-name:focus-visible,html .k-levels-titel:focus-visible{outline:none!important}
+/* Kurse-Fleck: Farbfläche mittig hinter der Auswahl, grösser */
+.s-kurse.zeige-wahl .k-wahl-fleck{width:min(1900px,165vw)!important;transform:translate(-61%,-47%)!important;top:50%!important}
+@media (max-width:600px){.s-kurse.zeige-wahl .k-wahl-fleck{width:300vw!important;transform:translate(-61%,-47%)!important;top:46%!important}}
+@media (max-width:600px){.s-kurse.zeige-wahl .k-wahl-fleck{width:250vw!important;top:44%!important}}
+/* Übersicht: Bloom Levels ganz unten, über «It takes courage to bloom» */
+.s-kurse.zeige-wahl .k-wahl a[data-tab=level]{position:fixed;left:50%;transform:translateX(-50%);bottom:118px;margin:0!important;z-index:5;white-space:nowrap}
+@media (max-width:1100px){.s-kurse.zeige-wahl .k-wahl a[data-tab=level]{bottom:calc(96px + env(safe-area-inset-bottom))}}
+@media (max-height:640px){.s-kurse.zeige-wahl .k-wahl a[data-tab=level]{position:static;transform:none;margin-top:2.4em!important}}
+@media (max-width:1100px){.s-kurse.zeige-wahl .k-wahl a[data-tab=level]{bottom:calc(128px + env(safe-area-inset-bottom))!important}}
+/* Übersicht: die drei Kurse nebeneinander */
+@media (min-width:901px){
+  .s-kurse.zeige-wahl .k-wahl{flex-direction:row!important;flex-wrap:wrap;justify-content:center;align-items:flex-start;column-gap:clamp(40px,6vw,110px)!important;row-gap:2em}
+  .s-kurse.zeige-wahl .k-wahl a:not([data-tab=level]){flex:0 1 auto;max-width:30vw}
+  .s-kurse.zeige-wahl{justify-content:center!important}
+  html .session.s-kurse.zeige-wahl{padding-top:0!important;min-height:100vh}
+}
+/* Erste Schrift (Standard): auch neue Elemente in der Mono-Schrift */
+html:not(.f-geo){--g:'Fragment Mono','IBM Plex Mono',monospace;--t:'Fragment Mono','IBM Plex Mono',monospace}
+html:not(.f-geo) .k-tabs a,html:not(.f-geo) .k-zu-levels,html:not(.f-geo) .k-wahl-ober,html:not(.f-geo) .k-wahl-info{letter-spacing:.12em!important}
+html:not(.f-geo) .s-kurse .k-wahl .k-wahl-titel{letter-spacing:.12em!important}
+/* Übersicht nebeneinander: unter dem Menü, im Fleck */
+@media (min-width:901px){html .session.s-kurse.zeige-wahl{padding-top:calc(165px + 8vh)!important;justify-content:flex-start!important}}
+@media (min-width:1101px){html .session.s-kurse.zeige-wahl{padding-top:calc(100px + 22vh)!important}}
