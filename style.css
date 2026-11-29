@@ -956,3 +956,7 @@ html .s-kurse .k-wahl .k-wahl-titel{font-size:clamp(15px,1.3vw,19px)!important;l
 .s-kurse .k-wahl a[data-tab=level]{margin-top:2.4em}
 /* kein Rahmen um den Titel nach dem Wechsel */
 html .k-name:focus,html .k-name:focus-visible,html .k-levels-titel:focus-visible{outline:none!important}
+/* Kurse-Fleck: Farbfläche mittig hinter der Auswahl, grösser */
+.s-kurse.zeige-wahl .k-wahl-fleck{width:min(1900px,165vw)!important;transform:translate(-61%,-47%)!important;top:50%!important}
+@media (max-width:600px){.s-kurse.zeige-wahl .k-wahl-fleck{width:300vw!important;transform:translate(-61%,-47%)!important;top:46%!important}}
+@media (max-width:600px){.s-kurse.zeige-wahl .k-wahl-fleck{width:250vw!important;top:44%!important}}
