@@ -3,38 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Queenpin Velvet Skateboarding</title>
+<title>Queenpin Velvet Skateboarding – It takes courage to bloom</title>
 <meta name="description" content="Queenpin Velvet Skateboarding – Skate-Sessions, Kurse und Events für Frauen und Mädchen in Zürich.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Courier+Prime:wght@400;700&amp;family=Fragment+Mono&amp;family=IBM+Plex+Mono:wght@100;200;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Courier+Prime:wght@400;700&amp;family=Fragment+Mono&amp;family=IBM+Plex+Mono:wght@100&amp;display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/queenpin-logo-schwarz.svg">
 <link rel="stylesheet" href="https://use.typekit.net/qkn7udf.css">
-<link rel="stylesheet" href="style.css?v=0543">
+<link rel="stylesheet" href="style.css?v=0547">
 <script src="schrift.js?v=2310"></script>
 </head>
 <body>
 <main class="home">
-<video class="hero-video bloom-video" src="assets/bloom.mp4" poster="" muted playsinline autoplay preload="auto" aria-hidden="true"></video>
-<h1 class="hero-title"><a href="sessions.html"><b>queenpin velvet</b><br><span>skateboarding</span></a></h1>
+<video class="hero-video bloom-video" src="assets/bloom.mp4" muted playsinline autoplay preload="auto" aria-hidden="true"></video>
+<div class="soon bloom-text">
+<p id="spruch">Bloom!</p>
+</div>
 <nav aria-label="Hauptmenü">
 <a class="corner tl" href="sessions.html">sessions</a>
 <a class="corner tc" href="kurse.html">kurse</a>
-<a class="corner tr" href="index.html">queenpin</a>
+<a class="corner tr" href="queenpin.html">queenpin</a>
 <a class="corner bl" href="events.html">Events</a>
 <a class="corner br" href="bald.html">Gönnerin werden</a>
 <span class="lang"><a href="index.html" aria-current="true">DE</a><a href="#">FR</a><a href="#">EN</a></span>
-<a class="k-motto" href="bloom.html">It takes courage to bloom</a>
+<a class="k-motto" href="index.html" aria-current="page">It takes courage to bloom</a>
 </nav>
 </main>
 <script>
+/* Bei jedem Besuch ein anderer Spruch, der Reihe nach */
 (function(){
-  var v=document.querySelector('.hero-video'),t=document.querySelector('.hero-title');
-  function done(){t.classList.add('show');}
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');done();return;}
-  v.addEventListener('ended',done);
-  v.addEventListener('error',done);
-  setTimeout(done,1800);
+  var S=['Bloom!','Roots down. Wheels up.','We all start as seeds.','Bloom at your own speed.','Scrapes heal. Blooms stay.','Grow through the concrete.','Bloom loud.'];
+  var i=0;try{i=(parseInt(localStorage.getItem('qp-spruch2'),10)+1)||0;}catch(e){i=Math.floor(Math.random()*S.length);}
+  i=i%S.length;document.getElementById('spruch').textContent=S[i];
+  try{localStorage.setItem('qp-spruch2',i);}catch(e){}
+  var el=document.getElementById('spruch');
+  el.setAttribute('role','button');el.setAttribute('tabindex','0');el.title='Nächster Spruch';
+  function weiter(){i=(i+1)%S.length;el.textContent=S[i];try{localStorage.setItem('qp-spruch2',i);}catch(e){}}
+  el.addEventListener('click',weiter);
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();weiter();}});
 })();
 </script>
 <script>
@@ -52,7 +58,7 @@ h.classList.toggle('scrollt',document.scrollingElement.scrollHeight>innerHeight+
 c();addEventListener('resize',c);addEventListener('load',c);addEventListener('hashchange',function(){setTimeout(c,50)});addEventListener('popstate',function(){setTimeout(c,50)});
 document.addEventListener('click',function(){setTimeout(c,80)});document.addEventListener('change',function(){setTimeout(c,80)});if(document.fonts)document.fonts.ready.then(c);setTimeout(c,1600);})();
 </script>
-<script src="a11y.js?v=2"></script>
+<script src="a11y.js?v=3"></script>
 <script src="video.js?v=1"></script>
 </body>
 </html>

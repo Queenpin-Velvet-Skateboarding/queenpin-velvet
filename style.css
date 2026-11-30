@@ -992,3 +992,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .s-sonne .s-bg[src*="tropfen"]{transform:translate(-50%,-42%) scale(1.15)!important;transform-origin:50% 42%}
 .s-fragen{margin-top:44px!important}
 .s-fragen p,.s-fragen a{text-shadow:0 0 3px #FBF1EC,0 0 6px #FBF1EC,0 0 10px #FBF1EC;position:relative;z-index:3}
+/* Seite «queenpin»: kurze Beschreibung */
+.soon.ueber{gap:.9em;padding:0 24px;max-width:34em;margin:0 auto;left:0;right:0}
+.soon.ueber .ueber-titel{font-family:'Fragment Mono','IBM Plex Mono',monospace;font-weight:400;font-size:clamp(15px,1.3vw,19px);letter-spacing:.12em;text-transform:uppercase;margin:0 0 1em}
+.soon.ueber p{margin:0;line-height:1.6}
+html .soon.ueber{position:relative!important;inset:auto!important;min-height:100vh;box-sizing:border-box;padding:150px 28px 150px!important;justify-content:center}
+html .soon.ueber p{font-size:13px!important;letter-spacing:.04em!important;line-height:1.65!important;max-width:30em;font-weight:400}
+@media (max-width:600px){html .soon.ueber{padding:110px 24px 130px!important}html .soon.ueber p{font-size:12px!important}}
