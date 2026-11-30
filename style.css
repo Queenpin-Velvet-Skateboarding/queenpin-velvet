@@ -1007,3 +1007,8 @@ html .s-kurse .k-wahl a[data-tab=level]{gap:.45em!important}
   html .s-kurse .k-wahl a[data-tab=level] .k-wahl-titel{font-size:11px!important;letter-spacing:.1em!important}
   html .s-kurse .k-wahl a[data-tab=level] .k-wahl-ober,html .s-kurse .k-wahl a[data-tab=level] .k-wahl-info{font-size:7.5px!important;letter-spacing:.06em!important}
 }
+/* Events / Bald: Text kleiner, enger */
+html .soon:not(.bloom-text):not(.ueber){gap:.15em!important}
+html .soon:not(.bloom-text):not(.ueber) p{font-size:13px!important;letter-spacing:.06em!important;line-height:1.5!important;margin:0!important}
+@media (max-width:600px){html .soon:not(.bloom-text):not(.ueber) p{font-size:12px!important;letter-spacing:.04em!important}}
+html .soon .ev-tropfen{margin-bottom:1.4em!important}
