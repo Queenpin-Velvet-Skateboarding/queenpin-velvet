@@ -979,3 +979,13 @@ html:not(.f-geo) .s-kurse .k-wahl .k-wahl-titel{letter-spacing:.12em!important}
 /* Übersicht nebeneinander: unter dem Menü, im Fleck */
 @media (min-width:901px){html .session.s-kurse.zeige-wahl{padding-top:calc(165px + 8vh)!important;justify-content:flex-start!important}}
 @media (min-width:1101px){html .session.s-kurse.zeige-wahl{padding-top:calc(100px + 22vh)!important}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Handy: Übersicht und Level-Eintrag etwas kleiner */
+@media (max-width:600px){
+  html .s-kurse .k-wahl .k-wahl-titel{font-size:14px!important;letter-spacing:.1em!important}
+  html .s-kurse .k-wahl .k-wahl-ober,html .s-kurse .k-wahl .k-wahl-info{font-size:8.5px!important;letter-spacing:.08em!important}
+  html .s-kurse .k-wahl a[data-tab=level] .k-wahl-titel{font-size:12px!important}
+  html .s-kurse .k-wahl a[data-tab=level] .k-wahl-ober,html .s-kurse .k-wahl a[data-tab=level] .k-wahl-info{font-size:8px!important}
+  html .session.s-kurse.zeige-level .k-levels h3,html .session.s-kurse.zeige-level .k-levels-titel{font-size:13px!important;letter-spacing:.12em!important}
+  html .session.s-kurse.zeige-level .k-levels > div p{font-size:11px!important}
+}
