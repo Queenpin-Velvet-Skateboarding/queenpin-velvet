@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Courier+Prime:wght@400;700&amp;family=Fragment+Mono&amp;family=IBM+Plex+Mono:wght@100;200;700&amp;display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/queenpin-logo-schwarz.svg">
 <link rel="stylesheet" href="https://use.typekit.net/qkn7udf.css">
-<link rel="stylesheet" href="style.css?v=0546b">
+<link rel="stylesheet" href="style.css?v=0548c">
 <script src="schrift.js?v=2310"></script>
 </head>
 <body>
@@ -266,5 +266,12 @@ document.addEventListener('click',function(){setTimeout(c,80)});document.addEven
 </script>
 <script src="a11y.js?v=3"></script>
 <script src="video.js?v=1"></script>
+<script>
+/* «Welches Level passt?» mittig zwischen den Kursen und dem unteren Menü */
+(function(){var l=document.querySelector('.k-wahl a[data-tab=level]');if(!l)return;
+function s(){var art=document.querySelector('.s-kurse');if(!art.classList.contains('zeige-wahl'))return;var k=document.querySelector('.k-wahl a[data-tab=summer]'),m=document.querySelector('nav .k-motto');if(!k||!m)return;
+var a=k.getBoundingClientRect().bottom,b=m.getBoundingClientRect().top,h=l.offsetHeight;var t=Math.max(a+40,(a+b)/2-h/2);l.style.top=t+'px';l.style.bottom='auto';}
+s();addEventListener('resize',s);addEventListener('load',s);addEventListener('hashchange',function(){setTimeout(s,60)});addEventListener('popstate',function(){setTimeout(s,60)});if(document.fonts)document.fonts.ready.then(s);})();
+</script>
 </body>
 </html>

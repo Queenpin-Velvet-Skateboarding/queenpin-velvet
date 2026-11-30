@@ -1015,3 +1015,10 @@ html .soon .ev-tropfen{margin-bottom:1.4em!important}
 /* «Welches Level passt?» gleich gross wie die Infozeilen */
 html .s-kurse .k-wahl a[data-tab=level] .k-wahl-titel{font-size:10.5px!important;letter-spacing:.12em!important;line-height:1.4!important}
 @media (max-width:600px){html .s-kurse .k-wahl a[data-tab=level] .k-wahl-titel{font-size:8.5px!important;letter-spacing:.08em!important}}
+/* Übersicht Handy: Fleck nicht anschneiden – keine harten Papierstreifen, Fleck passt in die Höhe */
+@media (max-width:1100px){
+  html body.k-uebersicht::before,html body.k-uebersicht::after{display:none!important}
+}
+@media (max-width:600px){
+  html .s-kurse.zeige-wahl .k-wahl-fleck{width:auto!important;height:calc(100vh - 190px)!important;max-width:none!important;top:calc(50% - 10px)!important;transform:translate(-61%,-47%)!important}
+}
