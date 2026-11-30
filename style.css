@@ -1030,3 +1030,11 @@ html .session.s-kurse .k-zu-levels-zeile{margin-top:3.6em!important}
 /* Übersicht: Fleck einen Ticken höher */
 .s-kurse.zeige-wahl .k-wahl-fleck{top:48%!important}
 @media (max-width:600px){html .s-kurse.zeige-wahl .k-wahl-fleck{top:46px!important}}
+/* Queenpin-Seite: gleiche Schriftgrössen wie die Kurse-Übersicht */
+html .soon.ueber .ueber-titel{font-size:clamp(15px,1.3vw,19px)!important;letter-spacing:.12em!important;margin-bottom:.9em!important}
+html .soon.ueber p{font-family:var(--g,'Fragment Mono','IBM Plex Mono',monospace)!important;text-transform:uppercase!important;font-size:10.5px!important;letter-spacing:.12em!important;line-height:1.9!important;max-width:44em!important}
+@media (max-width:600px){html .soon.ueber .ueber-titel{font-size:14px!important;letter-spacing:.1em!important}html .soon.ueber p{font-size:8.5px!important;letter-spacing:.08em!important;line-height:1.9!important}}
+/* Queenpin-Seite: Schrift wie Sessions (Titel + Text) */
+html .soon.ueber .ueber-titel{font-family:forma-djr-mono,'IBM Plex Mono',monospace!important;font-size:22px!important;letter-spacing:.14em!important;line-height:1.45!important;font-weight:400!important}
+html .soon.ueber p{font-family:forma-djr-mono,'IBM Plex Mono',monospace!important;text-transform:none!important;font-size:11.8px!important;letter-spacing:.1em!important;line-height:1.45!important;font-weight:300!important;max-width:36em!important}
+@media (max-width:600px){html .soon.ueber .ueber-titel{font-size:14px!important;letter-spacing:.14em!important}html .soon.ueber p{font-size:13px!important;letter-spacing:.04em!important;line-height:1.45!important}}
