@@ -999,3 +999,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html .soon.ueber{position:relative!important;inset:auto!important;min-height:100vh;box-sizing:border-box;padding:150px 28px 150px!important;justify-content:center}
 html .soon.ueber p{font-size:13px!important;letter-spacing:.04em!important;line-height:1.65!important;max-width:30em;font-weight:400}
 @media (max-width:600px){html .soon.ueber{padding:110px 24px 130px!important}html .soon.ueber p{font-size:12px!important}}
+/* «Welches Level passt? / Bloom Levels» kleiner */
+html .s-kurse .k-wahl a[data-tab=level] .k-wahl-titel{font-size:13px!important;letter-spacing:.12em!important}
+html .s-kurse .k-wahl a[data-tab=level] .k-wahl-ober,html .s-kurse .k-wahl a[data-tab=level] .k-wahl-info{font-size:8.5px!important;letter-spacing:.1em!important}
+html .s-kurse .k-wahl a[data-tab=level]{gap:.45em!important}
+@media (max-width:600px){
+  html .s-kurse .k-wahl a[data-tab=level] .k-wahl-titel{font-size:11px!important;letter-spacing:.1em!important}
+  html .s-kurse .k-wahl a[data-tab=level] .k-wahl-ober,html .s-kurse .k-wahl a[data-tab=level] .k-wahl-info{font-size:7.5px!important;letter-spacing:.06em!important}
+}
