@@ -1066,3 +1066,8 @@ html:not(.f-geo) :is(.s-next.k-einzel p:not(.k-tage):not(.k-name),.soon.ueber p,
 html:not(.f-geo) .k-klein{opacity:.75}
 html:not(.f-geo) .s-signup a,html:not(.f-geo) .s-btn{font-weight:400!important}
 html:not(.f-geo) :is(.k-cols .dd,.dd-anzeige,.k-cols select.dd){font-family:var(--g)!important;font-size:var(--I)!important;letter-spacing:.12em!important;text-transform:uppercase!important;font-weight:400!important}
+/* Schrift überall wie in der Kurse-Übersicht: Fragment Mono */
+html:not(.f-geo){--g:'Fragment Mono','IBM Plex Mono',monospace!important;--t:'Fragment Mono','IBM Plex Mono',monospace!important}
+html:not(.f-geo) :is(.s-next.k-einzel p:not(.k-tage):not(.k-name),.soon.ueber p,.soon:not(.bloom-text):not(.ueber) p,.k-text p,.k-levels > div p,.s-info p[data-f],.s-mitfahren,.k-klein,.s-signup a,.s-btn){font-weight:400!important}
+/* Fragment Mono auch im Menü, im Spruch und überall sonst */
+html:not(.f-geo) body,html:not(.f-geo) nav a,html:not(.f-geo) nav .lang a,html:not(.f-geo) .k-motto,html:not(.f-geo) #spruch,html:not(.f-geo) .soon a,html:not(.f-geo) .soon p{font-family:'Fragment Mono','IBM Plex Mono',monospace!important}
