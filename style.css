@@ -989,3 +989,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   html .session.s-kurse.zeige-level .k-levels h3,html .session.s-kurse.zeige-level .k-levels-titel{font-size:13px!important;letter-spacing:.12em!important}
   html .session.s-kurse.zeige-level .k-levels > div p{font-size:11px!important}
 }
+.s-sonne .s-bg[src*="tropfen"]{transform:translate(-50%,-42%) scale(1.15)!important;transform-origin:50% 42%}
+.s-fragen{margin-top:44px!important}
+.s-fragen p,.s-fragen a{text-shadow:0 0 3px #FBF1EC,0 0 6px #FBF1EC,0 0 10px #FBF1EC;position:relative;z-index:3}
