@@ -1050,3 +1050,19 @@ html .session.s-kurse .k-cols3,html .session.s-kurse .k-wahl,html .session.s-kur
 html .session.s-kurse.zeige-level{justify-content:flex-start!important}
 html .session.s-kurse.zeige-level .k-levels{margin:0 auto!important}
 @media (min-width:1101px){html .session.s-kurse.zeige-wahl{justify-content:flex-start!important}}
+
+/* ================= EINHEITLICHE TYPO: Titel · Info · Lauftext ================= */
+html:not(.f-geo){--g:forma-djr-mono,'IBM Plex Mono',monospace;--t:forma-djr-mono,'IBM Plex Mono',monospace;--T:19px;--I:10.5px;--L:12.5px}
+@media (max-width:600px){html:not(.f-geo){--T:14px;--I:8.5px;--L:12px}}
+/* TITEL */
+html:not(.f-geo) :is(.s-next .k-name,.k-spalte .k-name,.k-wahl .k-wahl-titel,.soon.ueber .ueber-titel,.k-levels-titel){
+  font-family:var(--g)!important;font-size:var(--T)!important;letter-spacing:.14em!important;line-height:1.35!important;font-weight:400!important;text-transform:uppercase!important;font-style:normal!important}
+/* INFO */
+html:not(.f-geo) :is(.k-wahl .k-wahl-ober,.k-wahl .k-wahl-info,.k-wahl a[data-tab=level] .k-wahl-titel,.k-spalte .k-label,.k-tage,.k-ort-name,.k-block p,.t-cap,.s-naechste,.s-fragen p.t-cap,.k-zu-levels,.k-levels > div h3,.s-mitfahren::first-line,.k-tabs a,.s-adresse){
+  font-family:var(--g)!important;font-size:var(--I)!important;letter-spacing:.12em!important;line-height:1.6!important;font-weight:400!important;text-transform:uppercase!important;font-style:normal!important}
+/* LAUFTEXT */
+html:not(.f-geo) :is(.s-next.k-einzel p:not(.k-tage):not(.k-name),.soon.ueber p,.soon:not(.bloom-text):not(.ueber) p,.k-text p,.k-levels > div p,.s-info p[data-f],.s-mitfahren,.k-klein,.s-signup a,.s-btn){
+  font-family:var(--t)!important;font-size:var(--L)!important;letter-spacing:.04em!important;line-height:1.55!important;font-weight:300!important;text-transform:none!important;font-style:normal!important}
+html:not(.f-geo) .k-klein{opacity:.75}
+html:not(.f-geo) .s-signup a,html:not(.f-geo) .s-btn{font-weight:400!important}
+html:not(.f-geo) :is(.k-cols .dd,.dd-anzeige,.k-cols select.dd){font-family:var(--g)!important;font-size:var(--I)!important;letter-spacing:.12em!important;text-transform:uppercase!important;font-weight:400!important}
