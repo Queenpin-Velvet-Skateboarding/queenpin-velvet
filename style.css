@@ -1025,3 +1025,8 @@ html .s-kurse .k-wahl a[data-tab=level] .k-wahl-titel{font-size:10.5px!important
 @media (max-width:600px){
   html .s-kurse.zeige-wahl .k-wahl-fleck{height:calc(100vh - 70px)!important;top:62px!important;transform:translate(-61%,0)!important}
 }
+/* Kurs-Seiten: «Welches Level passt?» weiter unten */
+html .session.s-kurse .k-zu-levels-zeile{margin-top:3.6em!important}
+/* Übersicht: Fleck einen Ticken höher */
+.s-kurse.zeige-wahl .k-wahl-fleck{top:48%!important}
+@media (max-width:600px){html .s-kurse.zeige-wahl .k-wahl-fleck{top:46px!important}}
