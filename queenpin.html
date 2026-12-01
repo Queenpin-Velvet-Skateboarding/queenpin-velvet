@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Queenpin – Queenpin Velvet Skateboarding</title>
+<meta name="description" content="Queenpin Velvet Skateboarding – Skate-Sessions, Kurse und Events für Frauen und Mädchen in Zürich.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Courier+Prime:wght@400;700&amp;family=Fragment+Mono&amp;family=IBM+Plex+Mono:wght@100&amp;display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/queenpin-logo-schwarz.svg">
+<link rel="stylesheet" href="https://use.typekit.net/qkn7udf.css">
+<link rel="stylesheet" href="style.css?v=1319f">
+<script src="schrift.js?v=2310"></script>
+</head>
+<body>
+<main class="home">
+<div class="soon ueber">
+<h1 class="ueber-titel">Queenpin Velvet Skateboarding</h1>
+<p>Wir sind eine Community für skatende Mädchen und Frauen* in Zürich. Nebst Kursen skaten wir jeden Dienstag zusammen, gratis, ohne Anmeldung und auf jedem Level. Wir wissen, es braucht Mut zu blühen. Und gemeinsam geht es leichter.</p>
+</div>
+<nav aria-label="Hauptmenü">
+<a class="corner tl" href="sessions.html">sessions</a>
+<a class="corner tc" href="kurse.html">kurse</a>
+<a class="corner tr" href="queenpin.html" aria-current="page">queenpin</a>
+<a class="corner bl" href="events.html">Events</a>
+<a class="corner br" href="bald.html">Gönnerin werden</a>
+<span class="lang"><a href="index.html" aria-current="true">DE</a><a href="#">FR</a><a href="#">EN</a></span>
+<a class="k-motto" href="index.html">It takes courage to bloom</a>
+</nav>
+</main>
+<script>
+/* Platz für das Motto unten: misst «events» und «gönnerin werden» */
+(function(){function m(){var a=document.querySelector('nav .corner.bl'),b=document.querySelector('nav .corner.br');if(!a||!b)return;var w=Math.max(a.getBoundingClientRect().right,innerWidth-b.getBoundingClientRect().left);document.documentElement.style.setProperty('--eck-b',Math.ceil(w)+'px');}
+m();addEventListener('resize',m);addEventListener('load',m);if(document.fonts)document.fonts.ready.then(m);})();
+</script>
+<script>
+/* Seite höher als Fenster oder Text unter dem Menü? Dann Menü fix auf Papierstreifen und Seite scrollt */
+(function(){var h=document.documentElement;
+function c(){if(innerWidth<1101){h.classList.remove('scrollt');return;}h.classList.remove('scrollt');
+var m=document.querySelector('nav .k-motto'),grenze=(m?m.getBoundingClientRect().top:innerHeight-90)-10,unten=0;
+document.querySelectorAll('main p, main a, main h1, main h2, main h3, main select, main .k-zeichnung').forEach(function(e){if(!e.getClientRects().length||e.closest('nav'))return;var r=e.getBoundingClientRect();if(r.height&&r.bottom>unten)unten=r.bottom;});
+h.classList.toggle('scrollt',document.scrollingElement.scrollHeight>innerHeight+2||unten>grenze);}
+c();addEventListener('resize',c);addEventListener('load',c);addEventListener('hashchange',function(){setTimeout(c,50)});addEventListener('popstate',function(){setTimeout(c,50)});
+document.addEventListener('click',function(){setTimeout(c,80)});document.addEventListener('change',function(){setTimeout(c,80)});if(document.fonts)document.fonts.ready.then(c);setTimeout(c,1600);})();
+</script>
+<script src="a11y.js?v=3"></script>
+<script src="video.js?v=1"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Courier+Prime:wght@400;700&amp;family=Fragment+Mono&amp;family=IBM+Plex+Mono:wght@100;200;700&amp;display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/queenpin-logo-schwarz.svg">
 <link rel="stylesheet" href="https://use.typekit.net/qkn7udf.css">
-<link rel="stylesheet" href="style.css?v=2318">
+<link rel="stylesheet" href="style.css?v=1319f">
 <script src="schrift.js?v=2310"></script>
 </head>
 <body>
@@ -18,10 +18,10 @@
 <article class="session s-kurse zeige-wahl">
 <img class="k-wahl-fleck" src="assets/farbtupfer.png" alt="" aria-hidden="true">
 <nav class="k-wahl" aria-label="Kurse wählen">
-<a href="#sprouts-to-asters" data-tab="sprouts"><span class="k-wahl-ober">Jahreskurs</span><span class="k-wahl-titel">Sprouts to Asters</span><span class="k-wahl-info">Jeden Montag · Letty Ramp</span></a>
-<a href="#design-skate" data-tab="design"><span class="k-wahl-ober">Ferienkurs</span><span class="k-wahl-titel">Design + Skate</span><span class="k-wahl-info">Letty Ramp und Passat Art Space</span></a>
-<a href="#summer-bloom" data-tab="summer"><span class="k-wahl-ober">Ferienkurs</span><span class="k-wahl-titel">Summer Bloom</span><span class="k-wahl-info">Sommerferien · Skatepark Allmend</span></a>
-<a href="#level" data-tab="level"><span class="k-wahl-ober">Welches Level passt?</span><span class="k-wahl-titel">Bloom Levels</span><span class="k-wahl-info">Seeds · Sprouts · Asters · Wildflower</span></a>
+<a href="#sprouts-to-asters" data-tab="sprouts"><span class="k-wahl-ober">Jahreskurs</span><span class="k-wahl-titel">Sprouts to Asters</span><span class="k-wahl-info">Skatepark Allmend · Letty Ramp</span></a>
+<a href="#design-skate" data-tab="design"><span class="k-wahl-ober">Ferienkurs</span><span class="k-wahl-titel">Design + Skate</span><span class="k-wahl-info">Letty Ramp · Passat Art Space</span></a>
+<a href="#summer-bloom" data-tab="summer"><span class="k-wahl-ober">Ferienkurs</span><span class="k-wahl-titel">Summer Bloom</span><span class="k-wahl-info">Skatepark Allmend</span></a>
+<a href="#level" data-tab="level"><span class="k-wahl-titel">Welches Level passt?</span></a>
 </nav>
 <div class="s-next k-cols k-cols3">
 <form class="pick k-spalte" data-kurs="Sprouts to Asters" data-termin="Jeden Montag · 17.30 – 18.30" onsubmit="return false">
@@ -88,7 +88,7 @@
 <div class="k-zeile k-anmelden">
 <div class="k-block">
 <p class="k-tage">Donnerstag–Sonntag</p>
-<p>Letty Ramp und Passat Art Space</p>
+<p>Letty Ramp · Passat Art Space</p>
 </div>
 <p class="t-cap">Anmelden über</p>
 <p class="s-signup">
@@ -167,8 +167,8 @@
 <nav aria-label="Hauptmenü">
 <a class="corner tl" href="sessions.html">sessions</a>
 <a class="corner tc" href="kurse.html" aria-current="page">kurse</a>
-<a class="k-motto" href="bloom.html">It takes courage to bloom</a>
-<a class="corner tr" href="index.html">queenpin</a>
+<a class="k-motto" href="index.html">It takes courage to bloom</a>
+<a class="corner tr" href="queenpin.html">queenpin</a>
 <a class="corner bl" href="events.html">Events</a>
 <a class="corner br" href="bald.html">Gönnerin werden</a>
 <span class="lang"><a href="index.html" aria-current="true">DE</a><a href="#">FR</a><a href="#">EN</a></span>
@@ -264,6 +264,14 @@ h.classList.toggle('scrollt',document.scrollingElement.scrollHeight>innerHeight+
 c();addEventListener('resize',c);addEventListener('load',c);addEventListener('hashchange',function(){setTimeout(c,50)});addEventListener('popstate',function(){setTimeout(c,50)});
 document.addEventListener('click',function(){setTimeout(c,80)});document.addEventListener('change',function(){setTimeout(c,80)});if(document.fonts)document.fonts.ready.then(c);setTimeout(c,1600);})();
 </script>
-<script src="a11y.js?v=2"></script>
+<script src="a11y.js?v=3"></script>
+<script src="video.js?v=1"></script>
+<script>
+/* «Welches Level passt?» mittig zwischen den Kursen und dem unteren Menü */
+(function(){var l=document.querySelector('.k-wahl a[data-tab=level]');if(!l)return;
+function s(){var art=document.querySelector('.s-kurse');if(!art.classList.contains('zeige-wahl'))return;var k=document.querySelector('.k-wahl a[data-tab=summer]'),m=document.querySelector('nav .k-motto');if(!k||!m)return;
+var a=k.getBoundingClientRect().bottom,b=m.getBoundingClientRect().top,h=l.offsetHeight;var t=Math.max(a+60,a+(b-a)*0.66-h/2);l.style.top=t+'px';l.style.bottom='auto';}
+s();addEventListener('resize',s);addEventListener('load',s);addEventListener('hashchange',function(){setTimeout(s,60)});addEventListener('popstate',function(){setTimeout(s,60)});if(document.fonts)document.fonts.ready.then(s);})();
+</script>
 </body>
 </html>

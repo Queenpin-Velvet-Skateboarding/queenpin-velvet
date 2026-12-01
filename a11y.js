@@ -4,7 +4,7 @@
   /* Sprungmarke zum Inhalt */
   if(main){main.id=main.id||'inhalt';var s=d.createElement('a');s.className='skip';s.href='#inhalt';s.textContent='Zum Inhalt springen';d.body.insertBefore(s,d.body.firstChild);}
   /* Seitentitel als Überschrift, wo keine sichtbare da ist */
-  var t={'events.html':'Events','bald.html':'Bald hier','bloom.html':'It takes courage to bloom','kurse.html':'Kurse'};
+  var t={'events.html':'Events','bald.html':'Bald hier','bloom.html':'It takes courage to bloom','kurse.html':'Kurse','index.html':'It takes courage to bloom'};
   var seite=location.pathname.split('/').pop()||'index.html';
   if(main&&t[seite]&&(seite==='kurse.html'||!main.querySelector('h1'))){var h=d.createElement('h1');h.className='sr';h.textContent=t[seite];main.insertBefore(h,main.firstChild);}
   /* Sprachen */

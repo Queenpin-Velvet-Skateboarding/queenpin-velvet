@@ -979,3 +979,95 @@ html:not(.f-geo) .s-kurse .k-wahl .k-wahl-titel{letter-spacing:.12em!important}
 /* Übersicht nebeneinander: unter dem Menü, im Fleck */
 @media (min-width:901px){html .session.s-kurse.zeige-wahl{padding-top:calc(165px + 8vh)!important;justify-content:flex-start!important}}
 @media (min-width:1101px){html .session.s-kurse.zeige-wahl{padding-top:calc(100px + 22vh)!important}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Handy: Übersicht und Level-Eintrag etwas kleiner */
+@media (max-width:600px){
+  html .s-kurse .k-wahl .k-wahl-titel{font-size:14px!important;letter-spacing:.1em!important}
+  html .s-kurse .k-wahl .k-wahl-ober,html .s-kurse .k-wahl .k-wahl-info{font-size:8.5px!important;letter-spacing:.08em!important}
+  html .s-kurse .k-wahl a[data-tab=level] .k-wahl-titel{font-size:12px!important}
+  html .s-kurse .k-wahl a[data-tab=level] .k-wahl-ober,html .s-kurse .k-wahl a[data-tab=level] .k-wahl-info{font-size:8px!important}
+  html .session.s-kurse.zeige-level .k-levels h3,html .session.s-kurse.zeige-level .k-levels-titel{font-size:13px!important;letter-spacing:.12em!important}
+  html .session.s-kurse.zeige-level .k-levels > div p{font-size:11px!important}
+}
+.s-sonne .s-bg[src*="tropfen"]{transform:translate(-50%,-42%) scale(1.15)!important;transform-origin:50% 42%}
+.s-fragen{margin-top:44px!important}
+.s-fragen p,.s-fragen a{text-shadow:0 0 3px #FBF1EC,0 0 6px #FBF1EC,0 0 10px #FBF1EC;position:relative;z-index:3}
+/* Seite «queenpin»: kurze Beschreibung */
+.soon.ueber{gap:.9em;padding:0 24px;max-width:34em;margin:0 auto;left:0;right:0}
+.soon.ueber .ueber-titel{font-family:'Fragment Mono','IBM Plex Mono',monospace;font-weight:400;font-size:clamp(15px,1.3vw,19px);letter-spacing:.12em;text-transform:uppercase;margin:0 0 1em}
+.soon.ueber p{margin:0;line-height:1.6}
+html .soon.ueber{position:relative!important;inset:auto!important;min-height:100vh;box-sizing:border-box;padding:150px 28px 150px!important;justify-content:center}
+html .soon.ueber p{font-size:13px!important;letter-spacing:.04em!important;line-height:1.65!important;max-width:30em;font-weight:400}
+@media (max-width:600px){html .soon.ueber{padding:110px 24px 130px!important}html .soon.ueber p{font-size:12px!important}}
+/* «Welches Level passt? / Bloom Levels» kleiner */
+html .s-kurse .k-wahl a[data-tab=level] .k-wahl-titel{font-size:13px!important;letter-spacing:.12em!important}
+html .s-kurse .k-wahl a[data-tab=level] .k-wahl-ober,html .s-kurse .k-wahl a[data-tab=level] .k-wahl-info{font-size:8.5px!important;letter-spacing:.1em!important}
+html .s-kurse .k-wahl a[data-tab=level]{gap:.45em!important}
+@media (max-width:600px){
+  html .s-kurse .k-wahl a[data-tab=level] .k-wahl-titel{font-size:11px!important;letter-spacing:.1em!important}
+  html .s-kurse .k-wahl a[data-tab=level] .k-wahl-ober,html .s-kurse .k-wahl a[data-tab=level] .k-wahl-info{font-size:7.5px!important;letter-spacing:.06em!important}
+}
+/* Events / Bald: Text kleiner, enger */
+html .soon:not(.bloom-text):not(.ueber){gap:.15em!important}
+html .soon:not(.bloom-text):not(.ueber) p{font-size:13px!important;letter-spacing:.06em!important;line-height:1.5!important;margin:0!important}
+@media (max-width:600px){html .soon:not(.bloom-text):not(.ueber) p{font-size:12px!important;letter-spacing:.04em!important}}
+html .soon .ev-tropfen{margin-bottom:1.4em!important}
+/* «Welches Level passt?» gleich gross wie die Infozeilen */
+html .s-kurse .k-wahl a[data-tab=level] .k-wahl-titel{font-size:10.5px!important;letter-spacing:.12em!important;line-height:1.4!important}
+@media (max-width:600px){html .s-kurse .k-wahl a[data-tab=level] .k-wahl-titel{font-size:8.5px!important;letter-spacing:.08em!important}}
+/* Übersicht Handy: Fleck nicht anschneiden – keine harten Papierstreifen, Fleck passt in die Höhe */
+@media (max-width:1100px){
+  html body.k-uebersicht::before,html body.k-uebersicht::after{display:none!important}
+}
+@media (max-width:600px){
+  html .s-kurse.zeige-wahl .k-wahl-fleck{width:auto!important;height:calc(100vh - 190px)!important;max-width:none!important;top:calc(50% - 10px)!important;transform:translate(-61%,-47%)!important}
+}
+@media (max-width:600px){
+  html .s-kurse.zeige-wahl .k-wahl-fleck{height:calc(100vh - 70px)!important;top:62px!important;transform:translate(-61%,0)!important}
+}
+/* Kurs-Seiten: «Welches Level passt?» weiter unten */
+html .session.s-kurse .k-zu-levels-zeile{margin-top:3.6em!important}
+/* Übersicht: Fleck einen Ticken höher */
+.s-kurse.zeige-wahl .k-wahl-fleck{top:48%!important}
+@media (max-width:600px){html .s-kurse.zeige-wahl .k-wahl-fleck{top:46px!important}}
+/* Queenpin-Seite: gleiche Schriftgrössen wie die Kurse-Übersicht */
+html .soon.ueber .ueber-titel{font-size:clamp(15px,1.3vw,19px)!important;letter-spacing:.12em!important;margin-bottom:.9em!important}
+html .soon.ueber p{font-family:var(--g,'Fragment Mono','IBM Plex Mono',monospace)!important;text-transform:uppercase!important;font-size:10.5px!important;letter-spacing:.12em!important;line-height:1.9!important;max-width:44em!important}
+@media (max-width:600px){html .soon.ueber .ueber-titel{font-size:14px!important;letter-spacing:.1em!important}html .soon.ueber p{font-size:8.5px!important;letter-spacing:.08em!important;line-height:1.9!important}}
+/* Queenpin-Seite: Schrift wie Sessions (Titel + Text) */
+html .soon.ueber .ueber-titel{font-family:forma-djr-mono,'IBM Plex Mono',monospace!important;font-size:22px!important;letter-spacing:.14em!important;line-height:1.45!important;font-weight:400!important}
+html .soon.ueber p{font-family:forma-djr-mono,'IBM Plex Mono',monospace!important;text-transform:none!important;font-size:11.8px!important;letter-spacing:.1em!important;line-height:1.45!important;font-weight:300!important;max-width:36em!important}
+@media (max-width:600px){html .soon.ueber .ueber-titel{font-size:14px!important;letter-spacing:.14em!important}html .soon.ueber p{font-size:13px!important;letter-spacing:.04em!important;line-height:1.45!important}}
+/* ===== Text startet auf allen Seiten auf gleicher Höhe ===== */
+:root{--start:150px}
+@media (max-width:1100px){:root{--start:calc(128px + env(safe-area-inset-top))}}
+html .soon:not(.bloom-text){position:relative!important;inset:auto!important;transform:none!important;top:auto!important;left:auto!important;justify-content:flex-start!important;min-height:100vh;box-sizing:border-box;padding-top:var(--start)!important;padding-bottom:140px!important;margin:0 auto!important}
+html .soon.ueber{padding-top:var(--start)!important;justify-content:flex-start!important}
+html .soon .ev-tropfen.ev-unten{margin:2.4em auto 0!important}
+html .session.s-session,html .session.s-kurse.zeige-wahl,html .session.s-kurse.zeige-level,html .session.s-kurse:not(.zeige-wahl){padding-top:var(--start)!important}
+html .session.s-session > .s-next,html .s-session .s-next{margin-top:0!important;padding-top:0!important}
+html .session.s-kurse .k-cols3,html .session.s-kurse .k-wahl,html .session.s-kurse.zeige-level .k-levels{margin-top:0!important;padding-top:0!important}
+html .session.s-kurse.zeige-level{justify-content:flex-start!important}
+html .session.s-kurse.zeige-level .k-levels{margin:0 auto!important}
+@media (min-width:1101px){html .session.s-kurse.zeige-wahl{justify-content:flex-start!important}}
+
+/* ================= EINHEITLICHE TYPO: Titel · Info · Lauftext ================= */
+html:not(.f-geo){--g:forma-djr-mono,'IBM Plex Mono',monospace;--t:forma-djr-mono,'IBM Plex Mono',monospace;--T:19px;--I:10.5px;--L:12.5px}
+@media (max-width:600px){html:not(.f-geo){--T:14px;--I:8.5px;--L:12px}}
+/* TITEL */
+html:not(.f-geo) :is(.s-next .k-name,.k-spalte .k-name,.k-wahl .k-wahl-titel,.soon.ueber .ueber-titel,.k-levels-titel){
+  font-family:var(--g)!important;font-size:var(--T)!important;letter-spacing:.14em!important;line-height:1.35!important;font-weight:400!important;text-transform:uppercase!important;font-style:normal!important}
+/* INFO */
+html:not(.f-geo) :is(.k-wahl .k-wahl-ober,.k-wahl .k-wahl-info,.k-wahl a[data-tab=level] .k-wahl-titel,.k-spalte .k-label,.k-tage,.k-ort-name,.k-block p,.t-cap,.s-naechste,.s-fragen p.t-cap,.k-zu-levels,.k-levels > div h3,.s-mitfahren::first-line,.k-tabs a,.s-adresse){
+  font-family:var(--g)!important;font-size:var(--I)!important;letter-spacing:.12em!important;line-height:1.6!important;font-weight:400!important;text-transform:uppercase!important;font-style:normal!important}
+/* LAUFTEXT */
+html:not(.f-geo) :is(.s-next.k-einzel p:not(.k-tage):not(.k-name),.soon.ueber p,.soon:not(.bloom-text):not(.ueber) p,.k-text p,.k-levels > div p,.s-info p[data-f],.s-mitfahren,.k-klein,.s-signup a,.s-btn){
+  font-family:var(--t)!important;font-size:var(--L)!important;letter-spacing:.04em!important;line-height:1.55!important;font-weight:300!important;text-transform:none!important;font-style:normal!important}
+html:not(.f-geo) .k-klein{opacity:.75}
+html:not(.f-geo) .s-signup a,html:not(.f-geo) .s-btn{font-weight:400!important}
+html:not(.f-geo) :is(.k-cols .dd,.dd-anzeige,.k-cols select.dd){font-family:var(--g)!important;font-size:var(--I)!important;letter-spacing:.12em!important;text-transform:uppercase!important;font-weight:400!important}
+/* Schrift überall wie in der Kurse-Übersicht: Fragment Mono */
+html:not(.f-geo){--g:'Fragment Mono','IBM Plex Mono',monospace!important;--t:'Fragment Mono','IBM Plex Mono',monospace!important}
+html:not(.f-geo) :is(.s-next.k-einzel p:not(.k-tage):not(.k-name),.soon.ueber p,.soon:not(.bloom-text):not(.ueber) p,.k-text p,.k-levels > div p,.s-info p[data-f],.s-mitfahren,.k-klein,.s-signup a,.s-btn){font-weight:400!important}
+/* Fragment Mono auch im Menü, im Spruch und überall sonst */
+html:not(.f-geo) body,html:not(.f-geo) nav a,html:not(.f-geo) nav .lang a,html:not(.f-geo) .k-motto,html:not(.f-geo) #spruch,html:not(.f-geo) .soon a,html:not(.f-geo) .soon p{font-family:'Fragment Mono','IBM Plex Mono',monospace!important}
